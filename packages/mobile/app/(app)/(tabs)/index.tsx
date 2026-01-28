@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef, useCallback } from 'react';
 import {
   View,
   Text,
@@ -7,6 +7,8 @@ import {
   ActivityIndicator,
   ScrollView,
   RefreshControl,
+  AppState,
+  AppStateStatus,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
@@ -58,6 +60,9 @@ const statusConfig: Record<VerificationStatusType, {
   },
 };
 
+// Polling interval in ms (5 seconds for demo, use 30s in production)
+const POLLING_INTERVAL_MS = 5000;
+
 export default function HomeScreen() {
   const { user } = useAuthStore();
   const { status, setLoading, setStatus, setError } = useVerificationStore();
@@ -65,15 +70,17 @@ export default function HomeScreen() {
   const [refreshing, setRefreshing] = useState(false);
   const { colors } = useTheme();
 
-  useEffect(() => {
-    fetchData();
-  }, []);
+  const pollingRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const appStateRef = useRef<AppStateStatus>(AppState.currentState);
 
-  const fetchData = async (isRefresh = false) => {
+  const currentStatus = (status?.status || 'NOT_STARTED') as VerificationStatusType;
+
+  // Check if we should be polling (only for pending statuses)
+  const shouldPoll = currentStatus === 'IN_PROGRESS' || currentStatus === 'MANUAL_REVIEW';
+
+  const fetchStatus = useCallback(async (showLoading = false) => {
     try {
-      if (isRefresh) {
-        setRefreshing(true);
-      } else {
+      if (showLoading) {
         setLoadingData(true);
       }
       setLoading();
@@ -86,10 +93,68 @@ export default function HomeScreen() {
       setLoadingData(false);
       setRefreshing(false);
     }
-  };
+  }, [setLoading, setStatus, setError]);
+
+  // Stop polling
+  const stopPolling = useCallback(() => {
+    if (pollingRef.current) {
+      clearInterval(pollingRef.current);
+      pollingRef.current = null;
+    }
+  }, []);
+
+  // Start polling
+  const startPolling = useCallback(() => {
+    stopPolling();
+    if (shouldPoll) {
+      pollingRef.current = setInterval(() => {
+        if (appStateRef.current === 'active') {
+          fetchStatus(false);
+        }
+      }, POLLING_INTERVAL_MS);
+    }
+  }, [shouldPoll, fetchStatus, stopPolling]);
+
+  // Initial fetch
+  useEffect(() => {
+    fetchStatus(true);
+  }, [fetchStatus]);
+
+  // Start/stop polling based on status
+  useEffect(() => {
+    if (shouldPoll) {
+      startPolling();
+    } else {
+      stopPolling();
+    }
+    return () => stopPolling();
+  }, [shouldPoll, startPolling, stopPolling]);
+
+  // Handle app state changes (pause polling when backgrounded)
+  useEffect(() => {
+    const subscription = AppState.addEventListener('change', (nextAppState) => {
+      if (
+        appStateRef.current.match(/inactive|background/) &&
+        nextAppState === 'active'
+      ) {
+        // App came to foreground - fetch immediately and restart polling
+        fetchStatus(false);
+        if (shouldPoll) {
+          startPolling();
+        }
+      } else if (nextAppState.match(/inactive|background/)) {
+        // App going to background - stop polling
+        stopPolling();
+      }
+      appStateRef.current = nextAppState;
+    });
+
+    return () => subscription.remove();
+  }, [fetchStatus, shouldPoll, startPolling, stopPolling]);
 
   const onRefresh = () => {
-    fetchData(true);
+    setRefreshing(true);
+    fetchStatus(false);
   };
 
   const handleStartOnboarding = () => {
@@ -100,7 +165,6 @@ export default function HomeScreen() {
     router.push('/(app)/(tabs)/settings');
   };
 
-  const currentStatus = (status?.status || 'NOT_STARTED') as VerificationStatusType;
   const config = statusConfig[currentStatus];
   const showOnboardingButton = currentStatus === 'NOT_STARTED' || currentStatus === 'REJECTED';
 
