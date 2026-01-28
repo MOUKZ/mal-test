@@ -1,0 +1,22 @@
+{
+  "name": "ekyc-app",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:backend": "npm run dev -w @ekyc/backend",
+    "dev:mobile": "npm run start -w @ekyc/mobile",
+    "build:backend": "npm run build -w @ekyc/backend",
+    "test:backend": "npm run test -w @ekyc/backend",
+    "test:mobile": "npm run test -w @ekyc/mobile",
+    "test": "npm run test:backend && npm run test:mobile",
+    "prisma:generate": "npm run prisma:generate -w @ekyc/backend",
+    "prisma:migrate": "npm run prisma:migrate -w @ekyc/backend",
+    "prisma:seed": "npm run prisma:seed -w @ekyc/backend"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.3"
+  }
+}

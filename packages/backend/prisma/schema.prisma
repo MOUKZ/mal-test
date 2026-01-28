@@ -1,0 +1,84 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  fullName     String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  sessions             Session[]
+  onboardingSubmission OnboardingSubmission?
+  verificationStatus   VerificationStatus?
+}
+
+model Session {
+  id                       String        @id @default(cuid())
+  userId                   String
+  deviceId                 String
+  refreshTokenHash         String        @unique
+  previousRefreshTokenHash String?
+  refreshCounter           Int           @default(0)
+  status                   SessionStatus @default(ACTIVE)
+  expiresAt                DateTime
+  issuedAt                 DateTime      @default(now())
+  lastUsedAt               DateTime      @default(now())
+  revokedAt                DateTime?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([refreshTokenHash])
+  @@index([previousRefreshTokenHash])
+}
+
+enum SessionStatus {
+  ACTIVE
+  REVOKED
+  EXPIRED
+}
+
+model OnboardingSubmission {
+  id             String   @id @default(cuid())
+  userId         String   @unique
+  deviceId       String
+  fullName       String
+  dateOfBirth    String
+  nationality    String
+  documentType   String
+  documentNumber String
+  addressLine1   String
+  city           String
+  country        String
+  termsAccepted  Boolean
+  submittedAt    DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationStatus {
+  id        String            @id @default(cuid())
+  userId    String            @unique
+  status    VerificationState @default(NOT_STARTED)
+  reasons   String?
+  updatedAt DateTime          @updatedAt
+  createdAt DateTime          @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+enum VerificationState {
+  NOT_STARTED
+  IN_PROGRESS
+  APPROVED
+  REJECTED
+  MANUAL_REVIEW
+}
