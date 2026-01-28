@@ -1,0 +1,1541 @@
+<!-- Home Dashboard -->
+<!doctype html>
+<html class="dark" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Home Dashboard - Dark Mode</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#137fec",
+              "deep-charcoal": "#0D0D0D",
+              "dark-gray": "#1A1A1A",
+              "status-accent": "#10b981", // Green accent for status
+            },
+            fontFamily: {
+              display: ["Inter", "sans-serif"],
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              full: "9999px",
+            },
+          },
+        },
+      };
+    </script>
+    <style type="text/tailwindcss">
+      body {
+        font-family: "Inter", sans-serif;
+        min-height: 100dvh;
+      }
+      .material-symbols-outlined {
+        font-variation-settings:
+          "FILL" 0,
+          "wght" 400,
+          "GRAD" 0,
+          "opsz" 24;
+      }
+    </style>
+    <style>
+      body {
+        min-height: max(884px, 100dvh);
+      }
+    </style>
+  </head>
+  <body class="bg-deep-charcoal text-white min-h-screen">
+    <div
+      class="relative flex h-screen min-h-screen w-full flex-col bg-deep-charcoal group/design-root overflow-x-hidden max-w-md mx-auto"
+    >
+      <div class="flex items-center p-4 pb-2 justify-end">
+        <div class="flex w-12 items-center justify-end">
+          <button
+            class="flex cursor-pointer items-center justify-center rounded-lg h-12 bg-transparent text-white p-0 hover:bg-white/10 transition-colors"
+          >
+            <span class="material-symbols-outlined text-2xl">settings</span>
+          </button>
+        </div>
+      </div>
+      <div class="px-6 pt-6 pb-2">
+        <h1
+          class="text-white tracking-tight text-[32px] font-bold leading-tight font-display"
+        >
+          Hello, John Doe
+        </h1>
+        <p class="text-gray-400 text-base font-normal leading-normal pt-1">
+          Welcome back. Let's get your account verified to unlock all features.
+        </p>
+      </div>
+      <div class="p-6 @container">
+        <div
+          class="flex flex-col items-stretch justify-start rounded-2xl border border-white/5 bg-dark-gray overflow-hidden shadow-2xl"
+        >
+          <div
+            class="w-full bg-center bg-no-repeat aspect-[21/9] bg-cover relative"
+            style="
+              background-image: linear-gradient(
+                135deg,
+                #137fec 0%,
+                #0c4a8e 100%
+              );
+            "
+          >
+            <div class="absolute inset-0 flex items-center justify-center">
+              <span
+                class="material-symbols-outlined text-white text-5xl opacity-90"
+                >verified_user</span
+              >
+            </div>
+          </div>
+          <div
+            class="flex w-full min-w-72 grow flex-col items-stretch justify-center gap-1 py-6 px-6"
+          >
+            <div class="flex items-center gap-2">
+              <span
+                class="size-2.5 rounded-full bg-status-accent shadow-[0_0_8px_rgba(16,185,129,0.5)]"
+              ></span>
+              <p
+                class="text-status-accent text-xs font-bold tracking-wider uppercase"
+              >
+                Application Status
+              </p>
+            </div>
+            <p
+              class="text-white text-xl font-bold leading-tight tracking-tight mt-1"
+            >
+              Verification Pending
+            </p>
+            <div class="flex items-end gap-3 justify-between mt-2">
+              <p class="text-gray-400 text-sm font-normal leading-relaxed">
+                Your identity documents are currently under review. This process
+                typically takes 24-48 hours.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="flex px-6 py-3 mt-2">
+        <button
+          class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-2xl h-16 px-5 flex-1 bg-primary text-white text-lg font-bold leading-normal tracking-wide shadow-lg shadow-primary/30 active:scale-[0.98] transition-transform"
+        >
+          <span class="material-symbols-outlined mr-2">arrow_forward</span>
+          <span class="truncate">Resume Onboarding</span>
+        </button>
+      </div>
+      <div class="flex-grow"></div>
+      <div class="flex flex-col items-center justify-center py-10 opacity-30">
+        <div class="flex items-center gap-2 mb-1">
+          <span class="material-symbols-outlined text-xl">security</span>
+          <span class="font-bold tracking-tighter text-lg">SafeCheck</span>
+        </div>
+        <p class="text-[10px] uppercase tracking-[0.2em] font-bold">
+          Secure Identity Onboarding
+        </p>
+      </div>
+      <div class="h-8"></div>
+    </div>
+  </body>
+</html>
+
+<!-- Login Screen -->
+<!doctype html>
+<html class="dark" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Login - MAL</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#137fec",
+              "background-light": "#f6f7f8",
+              "background-dark": "#0A0A0A",
+              "input-dark": "#1C1C1E",
+            },
+            fontFamily: {
+              display: ["Inter", "sans-serif"],
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              full: "9999px",
+            },
+          },
+        },
+      };
+    </script>
+    <style type="text/tailwindcss">
+      body {
+        min-height: 100dvh;
+      }
+    </style>
+    <style>
+      body {
+        min-height: max(884px, 100dvh);
+      }
+    </style>
+  </head>
+  <body class="bg-zinc-950 font-display flex items-center justify-center p-4">
+    <div
+      class="relative flex h-[844px] w-[390px] flex-col bg-background-dark overflow-hidden shadow-2xl rounded-[3.5rem] border-[12px] border-zinc-900"
+    >
+      <div
+        class="flex justify-between items-center px-8 pt-5 pb-2 w-full text-white"
+      >
+        <span class="text-sm font-semibold">9:41</span>
+        <div class="flex gap-1.5 items-center">
+          <span class="material-symbols-outlined text-[18px]"
+            >signal_cellular_4_bar</span
+          >
+          <span class="material-symbols-outlined text-[18px]">wifi</span>
+          <span class="material-symbols-outlined text-[20px] rotate-90"
+            >battery_full</span
+          >
+        </div>
+      </div>
+      <div class="flex items-center p-4 pb-2 justify-between">
+        <div class="w-12"></div>
+        <h2
+          class="text-white text-lg font-bold leading-tight tracking-tight flex-1 text-center"
+        >
+          MAL
+        </h2>
+        <div class="w-12"></div>
+      </div>
+      <div class="pt-10 flex flex-col items-center">
+        <h1
+          class="text-white tracking-tight text-[32px] font-bold leading-tight px-6 text-center pb-2"
+        >
+          Welcome Back
+        </h1>
+        <p
+          class="text-zinc-400 text-base font-normal leading-relaxed pb-8 pt-1 px-10 text-center"
+        >
+          Please enter your details to access your account and track your KYC
+          status.
+        </p>
+      </div>
+      <div class="flex flex-col gap-2 px-6">
+        <div class="flex flex-col gap-1.5 py-3">
+          <label class="flex flex-col w-full">
+            <p class="text-white text-sm font-medium leading-normal pb-2 ml-1">
+              Email Address
+            </p>
+            <input
+              autocomplete="email"
+              class="form-input w-full rounded-2xl text-white focus:ring-2 focus:ring-primary focus:border-transparent border border-zinc-800 bg-input-dark h-14 placeholder:text-zinc-500 px-4 text-base font-normal"
+              placeholder="name@company.com"
+              type="email"
+              value=""
+            />
+          </label>
+        </div>
+        <div class="flex flex-col gap-1.5 py-3">
+          <label class="flex flex-col w-full">
+            <p class="text-white text-sm font-medium leading-normal pb-2 ml-1">
+              Password
+            </p>
+            <div class="relative flex items-center">
+              <input
+                class="form-input w-full rounded-2xl text-white focus:ring-2 focus:ring-primary focus:border-transparent border border-zinc-800 bg-input-dark h-14 placeholder:text-zinc-500 px-4 pr-12 text-base font-normal"
+                placeholder="Enter your password"
+                type="password"
+                value=""
+              />
+              <div
+                class="absolute right-4 text-zinc-500 flex items-center justify-center"
+              >
+                <span class="material-symbols-outlined cursor-pointer text-xl"
+                  >visibility</span
+                >
+              </div>
+            </div>
+          </label>
+        </div>
+        <div class="pt-8">
+          <button
+            class="w-full bg-primary hover:bg-blue-600 text-white font-semibold py-4 rounded-2xl transition-all shadow-lg active:scale-[0.98]"
+          >
+            Log In
+          </button>
+        </div>
+      </div>
+      <div class="mt-auto pb-10 text-center">
+        <p class="text-zinc-400 text-sm">
+          Don't have an account?
+          <button class="text-primary font-semibold hover:text-blue-400 ml-1">
+            Sign Up
+          </button>
+        </p>
+      </div>
+      <div class="flex justify-center pb-3">
+        <div class="w-36 h-1 bg-zinc-800 rounded-full"></div>
+      </div>
+    </div>
+  </body>
+</html>
+
+<!-- Step 1: Profile Information -->
+<!doctype html>
+<html class="dark" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>KYC Step 1: Profile Information</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#3b82f6",
+              accent: "#00f2ff",
+              "background-dark": "#0a0f14",
+              "surface-dark": "#161b22",
+              "border-dark": "#30363d",
+            },
+            fontFamily: {
+              display: ["Inter", "sans-serif"],
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              full: "9999px",
+            },
+          },
+        },
+      };
+    </script>
+    <style type="text/tailwindcss">
+      @layer base {
+        .material-symbols-outlined {
+          font-variation-settings:
+            "FILL" 0,
+            "wght" 400,
+            "GRAD" 0,
+            "opsz" 24;
+          font-size: 22px;
+        }
+        body {
+          -webkit-tap-highlight-color: transparent;
+          min-height: 100dvh;
+        }
+        input[type="date"]::-webkit-calendar-picker-indicator {
+          position: absolute;
+          right: 0;
+          top: 0;
+          width: 100%;
+          height: 100%;
+          margin: 0;
+          padding: 0;
+          cursor: pointer;
+          opacity: 0;
+        }
+        select {
+          appearance: none;
+          -webkit-appearance: none;
+          -moz-appearance: none;
+        }
+      }
+    </style>
+    <style>
+      body {
+        min-height: max(884px, 100dvh);
+      }
+    </style>
+  </head>
+  <body class="font-display bg-background-dark text-white antialiased">
+    <div
+      class="relative flex min-h-screen w-full flex-col max-w-[480px] mx-auto bg-background-dark overflow-x-hidden border-x border-border-dark/30"
+    >
+      <div
+        class="flex items-center bg-background-dark/80 backdrop-blur-md p-4 pb-2 justify-between sticky top-0 z-20 border-b border-border-dark"
+      >
+        <div
+          class="text-white flex size-10 items-center justify-center cursor-pointer hover:bg-white/5 rounded-full transition-colors"
+        >
+          <span class="material-symbols-outlined !text-[24px]"
+            >arrow_back_ios_new</span
+          >
+        </div>
+        <h2
+          class="text-white text-lg font-semibold leading-tight tracking-tight flex-1 text-center pr-10"
+        >
+          Verification
+        </h2>
+      </div>
+      <div class="flex flex-col gap-3 p-4 pt-6">
+        <div class="flex gap-6 justify-between items-center">
+          <p
+            class="text-white text-xs font-bold uppercase tracking-[0.1em] leading-normal"
+          >
+            Step 1: Profile Info
+          </p>
+          <p class="text-gray-400 text-xs font-medium leading-normal">1 of 5</p>
+        </div>
+        <div class="rounded-full bg-border-dark h-1.5 overflow-hidden">
+          <div
+            class="h-full rounded-full bg-accent shadow-[0_0_8px_rgba(0,242,255,0.4)]"
+            style="width: 20%"
+          ></div>
+        </div>
+      </div>
+      <div class="px-4 pt-4">
+        <h3
+          class="text-white tracking-tight text-2xl font-bold leading-tight pb-2"
+        >
+          Profile Information
+        </h3>
+        <p class="text-gray-400 text-[15px] font-normal leading-relaxed">
+          Please provide your details exactly as they appear on your official
+          identity document.
+        </p>
+      </div>
+      <div class="flex flex-col gap-2 px-4 py-6">
+        <div class="flex flex-wrap items-end gap-4 py-2">
+          <label class="flex flex-col min-w-40 flex-1">
+            <p
+              class="text-white text-[13px] font-semibold leading-normal pb-2.5 ml-1"
+            >
+              Full Name
+            </p>
+            <div class="relative">
+              <input
+                class="form-input flex w-full min-w-0 flex-1 rounded-xl text-white focus:outline-0 focus:ring-2 focus:ring-accent/30 border border-border-dark bg-surface-dark h-14 placeholder:text-gray-500 px-4 text-base font-normal leading-normal transition-all"
+                placeholder="e.g. John Doe"
+                type="text"
+              />
+            </div>
+          </label>
+        </div>
+        <div class="flex flex-wrap items-end gap-4 py-2">
+          <label class="flex flex-col min-w-40 flex-1">
+            <p
+              class="text-white text-[13px] font-semibold leading-normal pb-2.5 ml-1"
+            >
+              Date of Birth
+            </p>
+            <div class="relative group">
+              <input
+                class="form-input flex w-full min-w-0 flex-1 rounded-xl text-white focus:outline-0 focus:ring-2 focus:ring-accent/30 border border-border-dark bg-surface-dark h-14 placeholder:text-gray-500 px-4 text-base font-normal leading-normal transition-all pr-12 cursor-pointer"
+                type="date"
+              />
+              <span
+                class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none flex items-center justify-center"
+              >
+                <span class="material-symbols-outlined !text-[20px]"
+                  >calendar_month</span
+                >
+              </span>
+            </div>
+          </label>
+        </div>
+        <div class="flex flex-wrap items-end gap-4 py-2">
+          <label class="flex flex-col min-w-40 flex-1">
+            <p
+              class="text-white text-[13px] font-semibold leading-normal pb-2.5 ml-1"
+            >
+              Nationality
+            </p>
+            <div class="relative group">
+              <select
+                class="form-select flex w-full min-w-0 flex-1 rounded-xl text-white focus:outline-0 focus:ring-2 focus:ring-accent/30 border border-border-dark bg-surface-dark h-14 placeholder:text-gray-500 px-4 text-base font-normal leading-normal appearance-none transition-all pr-12 cursor-pointer"
+              >
+                <option disabled="" selected="" value="">Select country</option>
+                <option value="US">United States</option>
+                <option value="UK">United Kingdom</option>
+                <option value="CA">Canada</option>
+                <option value="AU">Australia</option>
+                <option value="DE">Germany</option>
+                <option value="FR">France</option>
+              </select>
+              <span
+                class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none flex items-center justify-center"
+              >
+                <span class="material-symbols-outlined !text-[20px]"
+                  >expand_more</span
+                >
+              </span>
+            </div>
+          </label>
+        </div>
+      </div>
+      <div class="flex-1 min-h-[80px]"></div>
+      <div
+        class="sticky bottom-0 bg-background-dark/90 backdrop-blur-lg p-4 pb-10 border-t border-border-dark"
+      >
+        <button
+          class="w-full bg-white hover:bg-gray-100 text-background-dark font-bold py-4 px-6 rounded-2xl transition-all active:scale-[0.98] flex items-center justify-center gap-2"
+        >
+          <span class="text-base">Continue</span>
+          <span class="material-symbols-outlined !text-[20px]"
+            >arrow_forward</span
+          >
+        </button>
+      </div>
+    </div>
+  </body>
+</html>
+
+<!-- Settings -->
+<!doctype html>
+<html class="dark" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Settings</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#137fec",
+              "background-dark": "#000000",
+              "card-dark": "#121212",
+              "border-dark": "#222222",
+            },
+            fontFamily: {
+              display: ["Inter"],
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              full: "9999px",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      .material-symbols-outlined {
+        font-variation-settings:
+          "FILL" 0,
+          "wght" 400,
+          "GRAD" 0,
+          "opsz" 24;
+      }
+      body {
+        min-height: max(884px, 100dvh);
+      }
+    </style>
+    <style>
+      body {
+        min-height: max(884px, 100dvh);
+      }
+    </style>
+  </head>
+  <body class="bg-background-dark text-white min-h-screen">
+    <div class="max-w-[430px] mx-auto min-h-screen flex flex-col">
+      <header
+        class="flex items-center bg-black/80 backdrop-blur-md p-4 sticky top-0 z-10 border-b border-border-dark"
+      >
+        <div
+          class="text-white flex size-10 shrink-0 items-center justify-start cursor-pointer active:opacity-50 transition-opacity"
+        >
+          <span class="material-symbols-outlined !text-[24px]"
+            >arrow_back_ios</span
+          >
+        </div>
+        <h2
+          class="text-white text-lg font-semibold leading-tight flex-1 text-center pr-10"
+        >
+          Settings
+        </h2>
+      </header>
+      <main class="flex-1 p-5 space-y-6">
+        <div
+          class="bg-card-dark rounded-2xl p-6 border border-border-dark flex flex-col items-center text-center"
+        >
+          <div
+            class="w-14 h-14 bg-primary/20 rounded-full flex items-center justify-center mb-4"
+          >
+            <span
+              class="material-symbols-outlined text-primary text-[36px]"
+              style="font-variation-settings: &quot;FILL&quot; 1"
+              >verified</span
+            >
+          </div>
+          <div>
+            <p
+              class="text-xs font-semibold text-white uppercase tracking-widest opacity-90"
+            >
+              Verification Status
+            </p>
+            <p class="text-xl font-bold text-white mt-1">
+              KYC Level 2 Verified
+            </p>
+          </div>
+        </div>
+        <div
+          class="bg-card-dark rounded-2xl overflow-hidden border border-border-dark"
+        >
+          <div class="flex items-center justify-between px-5 py-5">
+            <div class="flex items-center gap-4">
+              <div class="text-gray-400 flex items-center justify-center">
+                <span class="material-symbols-outlined">dark_mode</span>
+              </div>
+              <span class="text-base font-medium text-white">Dark Mode</span>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input checked="" class="sr-only peer" type="checkbox" value="" />
+              <div
+                class="w-12 h-7 bg-gray-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-[20px] peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-primary"
+              ></div>
+            </label>
+          </div>
+        </div>
+        <div class="pt-2">
+          <button
+            class="w-full flex items-center justify-center gap-2 bg-card-dark text-red-500/80 font-medium py-4 rounded-2xl border border-border-dark active:bg-gray-900 transition-colors"
+          >
+            <span class="material-symbols-outlined text-[20px]">logout</span>
+            Log Out
+          </button>
+        </div>
+      </main>
+      <footer class="p-8 text-center">
+        <p class="text-gray-500 text-xs font-medium tracking-tight">
+          App Version 1.0.2
+        </p>
+        <p class="text-gray-700 text-[10px] mt-1 font-medium tracking-wide">
+          © 2024 KYC ONBOARD INC.
+        </p>
+      </footer>
+    </div>
+  </body>
+</html>
+
+<!-- Step 2: Document Details -->
+<!doctype html>
+<html class="dark" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>KYC Verification - Step 2</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#3B82F6",
+              accent: "#60A5FA",
+              "background-dark": "#0F172A",
+              charcoal: "#1E293B",
+            },
+            fontFamily: {
+              display: ["Inter"],
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "1rem",
+              full: "9999px",
+            },
+          },
+        },
+      };
+    </script>
+    <style type="text/tailwindcss">
+      :root {
+        --primary-color: #3b82f6;
+      }
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: #0f172a;
+      }
+      .material-symbols-outlined {
+        font-variation-settings:
+          "FILL" 0,
+          "wght" 400,
+          "GRAD" 0,
+          "opsz" 24;
+      }
+      select {
+        appearance: none;
+        background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuAhqt1sd2qgFvyqMsYN_x-nQcFvrFfyX0oZCocQ-SFnS3tbgXLyp3i12tTnRd1JphA2TkS0FfcYgpSioq8KPtVqa6yFyPgvXuRgq3r8FoLex8EwfDwws5RcFJT1pfma0sDT-CJebtheDDB2YucKQ2DQ4HpiTCgB8V07TYiWMne3DheF1hWZTWLea3C0vGXX8g8Hcp0eFw3yUH5mSpQ3cfOlUPb0DMLUbOyJD_234T5ICdIFbgd2yqr_DhEjUxxriC0Du4F1zPtvcQ0);
+        background-position: right 0.75rem center;
+        background-repeat: no-repeat;
+        background-size: 1.5em 1.5em;
+      }
+    </style>
+    <style>
+      body {
+        min-height: max(884px, 100dvh);
+      }
+    </style>
+  </head>
+  <body
+    class="bg-background-dark min-h-screen flex justify-center items-center"
+  >
+    <div
+      class="relative flex min-h-[844px] w-full max-w-[430px] flex-col bg-background-dark overflow-hidden shadow-2xl ring-1 ring-white/10"
+    >
+      <div
+        class="flex items-center bg-background-dark/80 backdrop-blur-md p-4 pb-4 justify-between sticky top-0 z-10 border-b border-white/5"
+      >
+        <div
+          class="text-white flex size-10 shrink-0 items-center justify-center cursor-pointer hover:bg-white/5 rounded-full transition-colors"
+        >
+          <span class="material-symbols-outlined text-[24px]"
+            >arrow_back_ios_new</span
+          >
+        </div>
+        <h2
+          class="text-white text-lg font-semibold leading-tight tracking-tight flex-1 text-center pr-10"
+        >
+          Step 2 of 5
+        </h2>
+        <div></div>
+      </div>
+      <div class="flex flex-col flex-1">
+        <div class="flex flex-col gap-3 p-6 pt-8">
+          <div class="flex justify-between items-end">
+            <div class="flex flex-col gap-0.5">
+              <p class="text-white text-xl font-bold">Document Details</p>
+              <p class="text-slate-400 text-sm">Onboarding Progress</p>
+            </div>
+            <p class="text-accent text-sm font-bold leading-normal">40%</p>
+          </div>
+          <div class="rounded-full bg-slate-800 h-1.5 w-full overflow-hidden">
+            <div
+              class="h-full rounded-full bg-accent shadow-[0_0_8px_rgba(96,165,250,0.5)]"
+              style="width: 40%"
+            ></div>
+          </div>
+        </div>
+        <div class="px-6 py-2">
+          <p class="text-slate-400 text-sm leading-relaxed">
+            Please provide the details of your government-issued identification
+            document to verify your identity.
+          </p>
+        </div>
+        <div class="flex flex-col gap-4 px-6 py-5">
+          <label class="flex flex-col w-full">
+            <p class="text-white text-sm font-medium leading-normal pb-2">
+              Document Type
+            </p>
+            <div class="relative">
+              <select
+                class="form-input flex w-full min-w-0 flex-1 rounded-xl text-white focus:outline-0 focus:ring-2 focus:ring-accent/40 border border-slate-700 bg-charcoal focus:border-accent h-14 p-[15px] text-base font-normal leading-normal transition-all appearance-none"
+              >
+                <option disabled="" selected="" value="">
+                  Select Document Type
+                </option>
+                <option value="passport">Passport</option>
+                <option value="id_card">ID Card</option>
+                <option value="drivers_license">Driver's License</option>
+              </select>
+            </div>
+          </label>
+        </div>
+        <div class="flex flex-col gap-4 px-6 py-3">
+          <label class="flex flex-col w-full">
+            <p class="text-white text-sm font-medium leading-normal pb-2">
+              Document Number
+            </p>
+            <input
+              class="form-input flex w-full min-w-0 flex-1 rounded-xl text-white focus:outline-0 focus:ring-2 focus:ring-accent/40 border border-slate-700 bg-charcoal focus:border-accent h-14 placeholder:text-slate-500 p-[15px] text-base font-normal leading-normal transition-all"
+              placeholder="Enter your document number"
+              type="text"
+            />
+          </label>
+          <div class="flex gap-2 items-start px-1">
+            <span
+              class="material-symbols-outlined text-slate-500 text-sm mt-0.5"
+              >info</span
+            >
+            <p class="text-xs text-slate-500 leading-normal">
+              Ensure the number matches exactly as shown on your document.
+            </p>
+          </div>
+        </div>
+        <div class="flex-1"></div>
+        <div
+          class="mt-auto p-6 pb-8 bg-background-dark/80 backdrop-blur-md border-t border-white/5"
+        >
+          <div class="flex gap-4">
+            <button
+              class="flex-1 flex cursor-pointer items-center justify-center overflow-hidden rounded-xl h-14 px-5 bg-slate-800 hover:bg-slate-700 text-white text-base font-bold leading-normal tracking-wide active:scale-[0.98] transition-all"
+            >
+              <span class="truncate">Back</span>
+            </button>
+            <button
+              class="flex-[2] flex cursor-pointer items-center justify-center overflow-hidden rounded-xl h-14 px-5 bg-white text-background-dark hover:bg-slate-100 text-base font-bold leading-normal tracking-wide shadow-lg active:scale-[0.98] transition-all"
+            >
+              <span class="truncate">Next Step</span>
+            </button>
+          </div>
+          <div class="mt-6 flex items-center justify-center gap-2">
+            <span class="material-symbols-outlined text-slate-500 text-[16px]"
+              >lock</span
+            >
+            <p
+              class="text-[11px] text-slate-500 font-medium uppercase tracking-widest text-center"
+            >
+              AES-256 Encrypted Connection
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="pb-2 flex justify-center bg-background-dark">
+        <div class="w-32 h-1.5 bg-slate-800 rounded-full"></div>
+      </div>
+    </div>
+  </body>
+</html>
+
+<!-- Step 3: Address Details -->
+<!doctype html>
+<html class="dark" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Step 3: Address Details</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#137fec",
+              "background-light": "#f6f7f8",
+              "background-dark": "#121417",
+            },
+            fontFamily: {
+              display: ["Inter"],
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              full: "9999px",
+            },
+          },
+        },
+      };
+    </script>
+    <style type="text/tailwindcss">
+      body {
+        font-family: "Inter", sans-serif;
+      }
+      .ios-shadow {
+        box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.3);
+      }
+      .material-symbols-outlined {
+        font-variation-settings:
+          "FILL" 0,
+          "wght" 400,
+          "GRAD" 0,
+          "opsz" 24;
+      }
+      ::-webkit-scrollbar {
+        width: 4px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #2d3139;
+        border-radius: 10px;
+      }
+    </style>
+    <style>
+      body {
+        min-height: max(884px, 100dvh);
+      }
+      .form-select {
+        background-image: none !important;
+      }
+    </style>
+    <style>
+      body {
+        min-height: max(884px, 100dvh);
+      }
+    </style>
+  </head>
+  <body
+    class="bg-[#000000] dark:bg-[#000000] text-white min-h-screen flex justify-center"
+  >
+    <div
+      class="relative flex h-full min-h-screen w-full max-w-[430px] flex-col bg-background-dark overflow-x-hidden shadow-2xl"
+    >
+      <div
+        class="flex items-center bg-background-dark p-4 pb-2 justify-between sticky top-0 z-20 border-b border-white/5"
+      >
+        <div
+          class="text-white flex size-10 shrink-0 items-center justify-start cursor-pointer active:opacity-50 transition-opacity"
+        >
+          <span class="material-symbols-outlined !text-[28px]"
+            >arrow_back_ios_new</span
+          >
+        </div>
+        <h2
+          class="text-white text-[17px] font-semibold leading-tight flex-1 text-center pr-10"
+        >
+          Identity Verification
+        </h2>
+      </div>
+      <div class="flex flex-col gap-3 p-4 pt-6">
+        <div class="flex gap-6 justify-between items-center">
+          <p class="text-gray-400 text-sm font-medium leading-normal">
+            Identity Onboarding
+          </p>
+          <p class="text-primary text-sm font-semibold leading-normal">
+            Step 3 of 5
+          </p>
+        </div>
+        <div class="rounded-full bg-white/10 h-1.5">
+          <div class="h-1.5 rounded-full bg-primary" style="width: 60%"></div>
+        </div>
+      </div>
+      <div class="flex-1 overflow-y-auto">
+        <h2
+          class="text-white tracking-tight text-[28px] font-bold leading-tight px-4 pb-2 pt-4"
+        >
+          Address Details
+        </h2>
+        <p
+          class="text-gray-400 text-[15px] font-normal leading-relaxed pb-6 px-4"
+        >
+          Please provide your current residential address for verification
+          purposes.
+        </p>
+        <div class="flex flex-col gap-5 px-4 pb-10">
+          <div class="flex flex-col w-full">
+            <label class="flex flex-col w-full">
+              <p
+                class="text-gray-200 text-[14px] font-medium leading-normal pb-2"
+              >
+                Address Line
+              </p>
+              <input
+                class="form-input flex w-full rounded-xl text-white focus:outline-0 focus:ring-2 focus:ring-primary/40 border border-white/10 bg-[#1c2024] focus:border-primary h-14 placeholder:text-gray-500 p-[15px] text-base font-normal leading-normal transition-all"
+                placeholder="Street name and number"
+                type="text"
+              />
+            </label>
+          </div>
+          <div class="flex flex-col w-full">
+            <label class="flex flex-col w-full">
+              <p
+                class="text-gray-200 text-[14px] font-medium leading-normal pb-2"
+              >
+                City
+              </p>
+              <input
+                class="form-input flex w-full rounded-xl text-white focus:outline-0 focus:ring-2 focus:ring-primary/40 border border-white/10 bg-[#1c2024] focus:border-primary h-14 placeholder:text-gray-500 p-[15px] text-base font-normal leading-normal transition-all"
+                placeholder="e.g. San Francisco"
+                type="text"
+              />
+            </label>
+          </div>
+          <div class="flex flex-col w-full">
+            <label class="flex flex-col w-full">
+              <p
+                class="text-gray-200 text-[14px] font-medium leading-normal pb-2"
+              >
+                Country
+              </p>
+              <div class="relative group">
+                <select
+                  class="form-select appearance-none flex w-full rounded-xl text-white focus:outline-0 focus:ring-2 focus:ring-primary/40 border border-white/10 bg-[#1c2024] focus:border-primary h-14 placeholder:text-gray-500 px-[15px] pr-10 text-base font-normal leading-normal transition-all"
+                >
+                  <option disabled="" selected="" value="">
+                    Select your country
+                  </option>
+                  <option value="US">United States</option>
+                  <option value="UK">United Kingdom</option>
+                  <option value="CA">Canada</option>
+                  <option value="AU">Australia</option>
+                  <option value="DE">Germany</option>
+                  <option value="FR">France</option>
+                </select>
+                <div
+                  class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-white"
+                >
+                  <span class="material-symbols-outlined">expand_more</span>
+                </div>
+              </div>
+            </label>
+          </div>
+          <div class="flex flex-col w-full">
+            <label class="flex flex-col w-full">
+              <p
+                class="text-gray-200 text-[14px] font-medium leading-normal pb-2"
+              >
+                Postal Code
+              </p>
+              <input
+                class="form-input flex w-full rounded-xl text-white focus:outline-0 focus:ring-2 focus:ring-primary/40 border border-white/10 bg-[#1c2024] focus:border-primary h-14 placeholder:text-gray-500 p-[15px] text-base font-normal leading-normal transition-all"
+                placeholder="e.g. 94103"
+                type="text"
+              />
+            </label>
+          </div>
+        </div>
+      </div>
+      <div
+        class="ios-shadow bg-background-dark p-4 pb-8 flex gap-3 sticky bottom-0 border-t border-white/5 z-20"
+      >
+        <button
+          class="flex-1 h-14 rounded-xl border border-white/10 text-white font-semibold text-[16px] flex items-center justify-center active:bg-white/5 transition-colors"
+        >
+          Back
+        </button>
+        <button
+          class="flex-[2] h-14 rounded-xl bg-primary text-white font-semibold text-[16px] flex items-center justify-center shadow-lg shadow-primary/20 active:opacity-90 transition-all"
+        >
+          Next
+        </button>
+      </div>
+      <div class="flex justify-center pb-2 bg-background-dark">
+        <div class="h-1.5 w-32 bg-white/20 rounded-full"></div>
+      </div>
+    </div>
+  </body>
+</html>
+
+<!-- Step 4: Consents -->
+<!doctype html>
+<html class="dark" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Step 4: Consents (Dark Mode)</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#137fec",
+              "background-light": "#f6f7f8",
+              "background-dark": "#000000",
+              "surface-dark": "#121212",
+            },
+            fontFamily: {
+              display: ["Inter"],
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              full: "9999px",
+            },
+          },
+        },
+      };
+    </script>
+    <style type="text/tailwindcss">
+      body {
+        font-family: "Inter", sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+      .material-symbols-outlined {
+        font-variation-settings:
+          "FILL" 0,
+          "wght" 400,
+          "GRAD" 0,
+          "opsz" 24;
+      }
+      .checkbox-custom {
+        appearance: none;
+        background-color: #1a1a1a;
+        border: 2px solid #333333;
+        width: 1.5rem;
+        height: 1.5rem;
+        border-radius: 0.375rem;
+        display: grid;
+        place-content: center;
+        transition: all 0.2s ease-in-out;
+      }
+      .checkbox-custom::before {
+        content: "";
+        width: 0.65rem;
+        height: 0.65rem;
+        transform: scale(0);
+        transition: 120ms transform ease-in-out;
+        box-shadow: inset 1em 1em white;
+        background-color: CanvasText;
+        clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+      }
+      .checkbox-custom:checked {
+        background-color: #137fec;
+        border-color: #137fec;
+      }
+      .checkbox-custom:checked::before {
+        transform: scale(1);
+      }
+      .checkbox-custom:focus {
+        outline: none;
+        box-shadow: 0 0 0 2px rgba(19, 127, 236, 0.4);
+      }
+    </style>
+    <style>
+      body {
+        min-height: max(884px, 100dvh);
+      }
+    </style>
+    <style>
+      body {
+        min-height: max(884px, 100dvh);
+      }
+    </style>
+  </head>
+  <body
+    class="bg-background-dark text-white min-h-screen flex flex-col font-display"
+  >
+    <header
+      class="flex items-center bg-background-dark/90 backdrop-blur-md p-4 border-b border-white/10 sticky top-0 z-10"
+    >
+      <div
+        class="text-white flex size-10 shrink-0 items-center justify-start cursor-pointer active:opacity-50"
+      >
+        <span class="material-symbols-outlined" data-icon="arrow_back_ios"
+          >arrow_back_ios</span
+        >
+      </div>
+      <h2
+        class="text-white text-[17px] font-semibold leading-tight flex-1 text-center mr-10"
+      >
+        Identity Verification
+      </h2>
+    </header>
+    <div class="bg-background-dark px-4 py-6">
+      <div class="flex flex-col gap-2.5">
+        <div class="flex justify-between items-end">
+          <p class="text-white text-sm font-semibold leading-normal">
+            Step 4: Consents
+          </p>
+          <p class="text-gray-500 text-xs font-medium leading-normal">4 of 5</p>
+        </div>
+        <div class="h-1.5 w-full rounded-full bg-white/10">
+          <div class="h-1.5 rounded-full bg-primary" style="width: 80%"></div>
+        </div>
+      </div>
+    </div>
+    <main class="flex-1 flex flex-col bg-background-dark">
+      <div class="px-4 pt-4 pb-2">
+        <h1
+          class="text-white text-[32px] font-bold leading-tight tracking-tight"
+        >
+          Review and Consent
+        </h1>
+        <p class="text-gray-400 text-[15px] font-normal leading-relaxed mt-3">
+          To proceed with your identity verification, please review and accept
+          the following legal terms and conditions.
+        </p>
+      </div>
+      <div class="px-4 mt-8 space-y-0.5">
+        <label
+          class="flex items-center gap-x-4 py-5 border-b border-white/5 cursor-pointer group active:bg-white/5 transition-colors"
+        >
+          <div class="flex-1">
+            <p class="text-white text-[16px] font-medium leading-normal">
+              I agree to the Terms of Service
+            </p>
+            <p class="text-primary text-[13px] font-medium mt-1">
+              View Terms of Service
+            </p>
+          </div>
+          <input checked="" class="checkbox-custom" type="checkbox" />
+        </label>
+        <label
+          class="flex items-center gap-x-4 py-5 border-b border-white/5 cursor-pointer group active:bg-white/5 transition-colors"
+        >
+          <div class="flex-1">
+            <p class="text-white text-[16px] font-medium leading-normal">
+              I agree to the Privacy Policy
+            </p>
+            <p class="text-primary text-[13px] font-medium mt-1">
+              View Privacy Policy
+            </p>
+          </div>
+          <input checked="" class="checkbox-custom" type="checkbox" />
+        </label>
+        <label
+          class="flex items-center gap-x-4 py-5 border-b border-white/5 cursor-pointer group active:bg-white/5 transition-colors"
+        >
+          <div class="flex-1">
+            <p class="text-white text-[16px] font-medium leading-normal">
+              I consent to Data Processing
+            </p>
+            <p class="text-primary text-[13px] font-medium mt-1">
+              View Data Agreement
+            </p>
+          </div>
+          <input class="checkbox-custom" type="checkbox" />
+        </label>
+        <label
+          class="flex items-center gap-x-4 py-5 cursor-pointer group active:bg-white/5 transition-colors"
+        >
+          <div class="flex-1">
+            <p class="text-white text-[16px] font-medium leading-normal">
+              Marketing Communications
+            </p>
+            <p class="text-gray-500 text-[13px] mt-1">
+              Optional - receive news and product updates
+            </p>
+          </div>
+          <input class="checkbox-custom" type="checkbox" />
+        </label>
+      </div>
+      <div
+        class="mx-4 mt-10 p-4 rounded-2xl bg-white/5 flex gap-4 items-start border border-white/10"
+      >
+        <span
+          class="material-symbols-outlined text-gray-400"
+          style="font-size: 22px"
+          >verified_user</span
+        >
+        <p class="text-gray-400 text-sm leading-relaxed">
+          Your security is our priority. Your data is encrypted and managed in
+          compliance with global protection standards.
+        </p>
+      </div>
+      <div class="h-40"></div>
+    </main>
+    <footer
+      class="fixed bottom-0 left-0 right-0 p-4 bg-background-dark/90 backdrop-blur-xl border-t border-white/10"
+    >
+      <div class="flex gap-4 max-w-md mx-auto">
+        <button
+          class="flex-1 flex items-center justify-center px-4 py-[18px] rounded-2xl border border-white/20 bg-transparent text-white font-bold text-[16px] active:scale-[0.98] transition-all"
+        >
+          Back
+        </button>
+        <button
+          class="flex-[2] flex items-center justify-center px-4 py-[18px] rounded-2xl bg-primary text-white font-bold text-[16px] shadow-lg shadow-primary/30 active:scale-[0.98] transition-all"
+        >
+          Confirm &amp; Continue
+        </button>
+      </div>
+      <div class="h-8"></div>
+    </footer>
+  </body>
+</html>
+
+<!-- Step 5: Review & Submit -->
+<!doctype html>
+<html class="dark" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>KYC Step 5: Review &amp; Submit</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#3b82f6",
+              accent: "#6366f1",
+              "background-dark": "#0f172a",
+              "card-dark": "#1e293b",
+            },
+            fontFamily: {
+              display: ["Inter", "sans-serif"],
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              "2xl": "1rem",
+              full: "9999px",
+            },
+          },
+        },
+      };
+    </script>
+    <style type="text/tailwindcss">
+      body {
+        @apply bg-background-dark;
+        min-height: 100dvh;
+      }
+      .ios-blur {
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+      }
+    </style>
+    <style>
+      body {
+        min-height: max(884px, 100dvh);
+      }
+    </style>
+  </head>
+  <body
+    class="dark:bg-background-dark font-display text-white transition-colors duration-200 antialiased"
+  >
+    <div
+      class="relative flex min-h-screen w-full max-w-[430px] mx-auto flex-col bg-background-dark overflow-x-hidden shadow-2xl border-x border-gray-800"
+    >
+      <header
+        class="flex items-center bg-background-dark/80 ios-blur p-4 pb-2 justify-between sticky top-0 z-20 border-b border-white/5"
+      >
+        <div
+          class="text-white flex size-10 shrink-0 items-center justify-start cursor-pointer active:opacity-50 transition-opacity"
+        >
+          <span class="material-symbols-outlined">arrow_back_ios</span>
+        </div>
+        <h2
+          class="text-white text-lg font-bold leading-tight tracking-tight flex-1 text-center pr-10"
+        >
+          Step 5: Review
+        </h2>
+      </header>
+      <main class="flex-1 pb-40">
+        <div class="flex flex-col gap-3 p-6">
+          <div class="flex gap-6 justify-between items-center">
+            <p
+              class="text-gray-400 text-xs font-semibold uppercase tracking-widest"
+            >
+              Verification Progress
+            </p>
+            <p class="text-accent text-sm font-bold leading-normal">
+              Step 5 of 5
+            </p>
+          </div>
+          <div class="rounded-full bg-gray-800 h-1.5 overflow-hidden">
+            <div
+              class="h-1.5 rounded-full bg-gradient-to-r from-primary to-accent"
+              style="width: 100%"
+            ></div>
+          </div>
+        </div>
+        <div class="px-6 pb-2">
+          <h3
+            class="text-white tracking-tight text-3xl font-extrabold leading-tight"
+          >
+            Review &amp; Submit
+          </h3>
+          <p class="text-gray-400 text-sm font-normal leading-relaxed mt-2">
+            Review your information below. Ensure everything matches your
+            official documents to avoid delays.
+          </p>
+        </div>
+        <section class="mt-6">
+          <div class="flex justify-between items-end px-6 pb-3">
+            <h3 class="text-white text-lg font-bold leading-none">
+              Personal Information
+            </h3>
+            <button
+              class="text-accent text-sm font-semibold flex items-center gap-1 active:opacity-50"
+            >
+              Edit
+              <span class="material-symbols-outlined text-[16px]"
+                >edit_note</span
+              >
+            </button>
+          </div>
+          <div
+            class="mx-6 p-5 bg-card-dark border border-white/5 rounded-2xl space-y-5"
+          >
+            <div class="flex flex-col">
+              <span
+                class="text-[11px] text-gray-400 uppercase tracking-widest font-bold mb-1"
+                >Full Name</span
+              >
+              <span class="text-base text-gray-200 font-medium"
+                >Alex Johnson</span
+              >
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+              <div class="flex flex-col">
+                <span
+                  class="text-[11px] text-gray-400 uppercase tracking-widest font-bold mb-1"
+                  >Date of Birth</span
+                >
+                <span class="text-base text-gray-200 font-medium"
+                  >Jan 12, 1992</span
+                >
+              </div>
+              <div class="flex flex-col">
+                <span
+                  class="text-[11px] text-gray-400 uppercase tracking-widest font-bold mb-1"
+                  >Nationality</span
+                >
+                <span class="text-base text-gray-200 font-medium"
+                  >United States</span
+                >
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="mt-8">
+          <div class="flex justify-between items-end px-6 pb-3">
+            <h3 class="text-white text-lg font-bold leading-none">
+              Identity Document
+            </h3>
+            <button
+              class="text-accent text-sm font-semibold flex items-center gap-1 active:opacity-50"
+            >
+              Edit
+              <span class="material-symbols-outlined text-[16px]"
+                >edit_note</span
+              >
+            </button>
+          </div>
+          <div
+            class="mx-6 p-5 bg-card-dark border border-white/5 rounded-2xl space-y-5"
+          >
+            <div class="flex items-center gap-4">
+              <div
+                class="size-12 bg-accent/10 rounded-xl flex items-center justify-center text-accent"
+              >
+                <span class="material-symbols-outlined">badge</span>
+              </div>
+              <div class="flex flex-col">
+                <span
+                  class="text-[11px] text-gray-400 uppercase tracking-widest font-bold mb-1"
+                  >Document Type</span
+                >
+                <span class="text-base text-gray-200 font-medium"
+                  >International Passport</span
+                >
+              </div>
+            </div>
+            <div class="flex flex-col pt-2 border-t border-white/5">
+              <span
+                class="text-[11px] text-gray-400 uppercase tracking-widest font-bold mb-1"
+                >Document Number</span
+              >
+              <span class="text-base text-gray-200 font-mono tracking-wider"
+                >P89234102</span
+              >
+            </div>
+          </div>
+        </section>
+        <div class="px-6 mt-10">
+          <label
+            class="flex items-start gap-4 p-4 rounded-xl bg-white/5 border border-white/5 cursor-pointer active:bg-white/10 transition-colors"
+          >
+            <div class="pt-0.5">
+              <input
+                checked=""
+                class="rounded border-gray-600 bg-gray-800 text-accent focus:ring-accent focus:ring-offset-gray-900 h-5 w-5"
+                type="checkbox"
+              />
+            </div>
+            <span class="text-sm text-gray-400 leading-snug">
+              I hereby declare that the information provided is true and
+              accurate. I agree to the
+              <a class="text-accent font-medium hover:underline" href="#"
+                >Terms</a
+              >
+              and
+              <a class="text-accent font-medium hover:underline" href="#"
+                >Privacy Policy</a
+              >.
+            </span>
+          </label>
+        </div>
+      </main>
+      <footer
+        class="fixed bottom-0 w-full max-w-[430px] p-6 pb-10 bg-background-dark/90 ios-blur border-t border-white/5 z-20"
+      >
+        <button
+          class="w-full bg-accent hover:bg-accent/90 text-white font-bold py-4 rounded-2xl flex items-center justify-center gap-3 shadow-[0_8px_30px_rgb(99,102,241,0.3)] active:scale-[0.97] transition-all"
+        >
+          Submit Application
+          <span class="material-symbols-outlined font-bold">arrow_forward</span>
+        </button>
+        <div class="flex items-center justify-center gap-2 mt-4 text-gray-500">
+          <span class="material-symbols-outlined text-sm">lock</span>
+          <p class="text-xs font-medium tracking-tight">
+            Secured with end-to-end encryption
+          </p>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>
