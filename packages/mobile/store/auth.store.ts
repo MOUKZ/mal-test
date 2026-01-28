@@ -9,6 +9,7 @@ interface AuthState {
   user: User | null;
   session: Session | null;
   logoutMessage: string | null;
+  _hasHydrated: boolean;
 
   setLoading: () => void;
   setAuthenticated: (user: User, session: Session) => void;
@@ -17,6 +18,7 @@ interface AuthState {
   logout: (message?: string) => void;
   clearLogoutMessage: () => void;
   reset: () => void;
+  setHasHydrated: (value: boolean) => void;
 }
 
 const initialState = {
@@ -24,6 +26,7 @@ const initialState = {
   user: null,
   session: null,
   logoutMessage: null,
+  _hasHydrated: false,
 };
 
 export const useAuthStore = create<AuthState>()(
@@ -61,6 +64,8 @@ export const useAuthStore = create<AuthState>()(
       clearLogoutMessage: () => set({ logoutMessage: null }),
 
       reset: () => set(initialState),
+
+      setHasHydrated: (value) => set({ _hasHydrated: value }),
     }),
     {
       name: config.STORAGE_KEYS.SESSION,
@@ -71,6 +76,15 @@ export const useAuthStore = create<AuthState>()(
         status:
           state.status === 'authenticated' ? 'authenticated' : 'unauthenticated',
       }),
+      onRehydrateStorage: () => (state) => {
+        // After hydration, if status is still 'idle', set to 'unauthenticated'
+        if (state) {
+          state.setHasHydrated(true);
+          if (state.status === 'idle') {
+            state.setUnauthenticated();
+          }
+        }
+      },
     }
   )
 );
