@@ -6,6 +6,7 @@ import {
   StyleSheet,
   ActivityIndicator,
   ScrollView,
+  RefreshControl,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
@@ -61,15 +62,20 @@ export default function HomeScreen() {
   const { user } = useAuthStore();
   const { status, setLoading, setStatus, setError } = useVerificationStore();
   const [loadingData, setLoadingData] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
   const { colors } = useTheme();
 
   useEffect(() => {
     fetchData();
   }, []);
 
-  const fetchData = async () => {
+  const fetchData = async (isRefresh = false) => {
     try {
-      setLoadingData(true);
+      if (isRefresh) {
+        setRefreshing(true);
+      } else {
+        setLoadingData(true);
+      }
       setLoading();
 
       const statusRes = await apiClient.get('/v1/verification/status');
@@ -78,7 +84,12 @@ export default function HomeScreen() {
       setError(error.response?.data?.error?.message || 'Failed to fetch data');
     } finally {
       setLoadingData(false);
+      setRefreshing(false);
     }
+  };
+
+  const onRefresh = () => {
+    fetchData(true);
   };
 
   const handleStartOnboarding = () => {
@@ -105,7 +116,18 @@ export default function HomeScreen() {
 
   return (
     <SafeAreaView style={[styles.container, { backgroundColor: colors.background }]}>
-      <ScrollView style={styles.scrollView} showsVerticalScrollIndicator={false}>
+      <ScrollView
+        style={styles.scrollView}
+        showsVerticalScrollIndicator={false}
+        refreshControl={
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={onRefresh}
+            tintColor={colors.primary}
+            colors={[colors.primary]}
+          />
+        }
+      >
         {/* Header */}
         <View style={styles.header}>
           <View style={styles.headerSpacer} />
