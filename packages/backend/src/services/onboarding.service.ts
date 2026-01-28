@@ -2,6 +2,10 @@ import { prisma } from '../lib/db.js';
 import { AppError } from '../types/index.js';
 import { OnboardingDraft } from '../schemas/onboarding.schema.js';
 import { logger } from '../lib/logger.js';
+import { config } from '../config/index.js';
+
+// Demo: Auto-approve after configured delay (default 1 minute)
+const DEMO_AUTO_APPROVE_DELAY_MS = config.DEMO_AUTO_APPROVE_DELAY_MS || 60000;
 
 export const onboardingService = {
   async submit(userId: string, deviceId: string, draft: OnboardingDraft) {
@@ -50,6 +54,29 @@ export const onboardingService = {
       { event: 'onboarding_submitted', userId, submissionId: result.id },
       'Onboarding submission received'
     );
+
+    // Demo: Schedule auto-approval after delay
+    if (DEMO_AUTO_APPROVE_DELAY_MS > 0) {
+      setTimeout(async () => {
+        try {
+          // Only approve if still IN_PROGRESS
+          const current = await prisma.verificationStatus.findUnique({ where: { userId } });
+          if (current?.status === 'IN_PROGRESS') {
+            await prisma.verificationStatus.update({
+              where: { userId },
+              data: { status: 'APPROVED' },
+            });
+            logger.info(
+              { event: 'verification_auto_approved', userId, delayMs: DEMO_AUTO_APPROVE_DELAY_MS },
+              'Verification auto-approved (demo mode)'
+            );
+          }
+        } catch (error) {
+          // Silently ignore errors (e.g., record deleted during tests)
+          logger.debug({ event: 'verification_auto_approve_skipped', userId }, 'Auto-approve skipped');
+        }
+      }, DEMO_AUTO_APPROVE_DELAY_MS);
+    }
 
     return {
       submissionId: result.id,

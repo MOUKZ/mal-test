@@ -20,4 +20,7 @@ export const config = {
   REFRESH_TOKEN_SECRET: process.env.REFRESH_TOKEN_SECRET || 'dev-refresh-secret',
 
   LOG_LEVEL: process.env.LOG_LEVEL || 'info',
+
+  // Demo: Auto-approve delay in ms (default 1 minute)
+  DEMO_AUTO_APPROVE_DELAY_MS: parseInt(process.env.DEMO_AUTO_APPROVE_DELAY_MS || '60000', 10),
 } as const;
