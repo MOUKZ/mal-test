@@ -1,6 +1,7 @@
 import { prisma } from '../lib/db.js';
 import { AppError } from '../types/index.js';
 import { OnboardingDraft } from '../schemas/onboarding.schema.js';
+import { logger } from '../lib/logger.js';
 
 export const onboardingService = {
   async submit(userId: string, deviceId: string, draft: OnboardingDraft) {
@@ -10,6 +11,10 @@ export const onboardingService = {
     });
 
     if (existing) {
+      logger.warn(
+        { event: 'onboarding_duplicate', userId, submissionId: existing.id },
+        'Duplicate onboarding submission attempted'
+      );
       throw new AppError('ALREADY_SUBMITTED', 'Onboarding already submitted', 409);
     }
 
@@ -41,6 +46,11 @@ export const onboardingService = {
       return submission;
     });
 
+    logger.info(
+      { event: 'onboarding_submitted', userId, submissionId: result.id },
+      'Onboarding submission received'
+    );
+
     return {
       submissionId: result.id,
       status: 'RECEIVED' as const,
@@ -53,12 +63,15 @@ export const onboardingService = {
     });
 
     if (!status) {
+      logger.debug({ event: 'verification_status_query', userId, status: 'NOT_STARTED' }, 'Verification status queried');
       return {
         status: 'NOT_STARTED' as const,
         updatedAt: new Date().toISOString(),
         details: { reasons: [] },
       };
     }
+
+    logger.debug({ event: 'verification_status_query', userId, status: status.status }, 'Verification status queried');
 
     return {
       status: status.status,

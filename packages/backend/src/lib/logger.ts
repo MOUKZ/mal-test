@@ -1,7 +1,10 @@
-import pino from 'pino';
+import pino, { type Logger } from 'pino';
 import { config } from '../config/index.js';
 
-export const logger = pino({
+// Handle ESM/CJS interop for pino
+const pinoLogger = (pino as unknown as typeof pino.default) || pino;
+
+export const logger: Logger = pinoLogger({
   level: config.LOG_LEVEL,
   transport:
     config.NODE_ENV === 'development'
